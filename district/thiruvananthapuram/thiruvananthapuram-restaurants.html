@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tharavadu — Top Restaurants · Thiruvananthapuram</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green: #2E8B57;
+      --green-border: rgba(46,139,87,0.35);
+      --green-dim: rgba(46,139,87,0.10);
+      --bg: #0a0f0c;
+      --text: #e8ede9;
+      --text-dim: rgba(232,237,233,0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+    }
+    html, body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 48px 8vw 56px;
+      border-bottom: 0.5px solid var(--green-border);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: 'T';
+      position: absolute; right: 6vw; top: 50%; transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(120px, 18vw, 240px);
+      font-weight: 300; color: rgba(46,139,87,0.06);
+      pointer-events: none; line-height: 1;
+      letter-spacing: -10px;
+    }
+    .back-link {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--text-dim); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 40px;
+      transition: color 0.25s;
+    }
+    .back-link::before { content: '←'; font-size: 14px; }
+    .back-link:hover { color: var(--green); }
+    .header-eyebrow {
+      font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--green); margin-bottom: 16px; display: block;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 58px);
+      font-weight: 300; letter-spacing: 4px; line-height: 1.1;
+      text-transform: uppercase; color: var(--text);
+      margin-bottom: 16px;
+    }
+    .page-subtitle {
+      font-size: 13px; font-weight: 200; color: var(--text-dim);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── RESTAURANTS LIST ── */
+    .restaurants-body {
+      padding: 0 8vw 80px;
+    }
+    .restaurant-row {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 32px;
+      align-items: start;
+      padding: 40px 0;
+      border-bottom: 0.5px solid var(--green-border);
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .restaurant-row:hover {
+      background: var(--green-dim);
+      margin: 0 -8vw;
+      padding-left: 8vw; padding-right: 8vw;
+    }
+    @media (max-width: 640px) {
+      .restaurant-row {
+        grid-template-columns: 48px 1fr;
+        gap: 16px;
+      }
+      .rest-rank-badge { display: none; }
+      .restaurant-row .rest-badge { display: none; }
+    }
+    .rest-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px; font-weight: 300; color: var(--green);
+      opacity: 0.5; line-height: 1; padding-top: 4px;
+    }
+    .rest-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 2.4vw, 30px);
+      font-weight: 300; letter-spacing: 1px; color: var(--text);
+      line-height: 1.2; margin-bottom: 8px;
+    }
+    .rest-meta-row {
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+      margin-bottom: 10px;
+    }
+    .rest-type {
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--green); border: 0.5px solid var(--green-border);
+      padding: 3px 10px;
+    }
+    .rest-area {
+      font-size: 11px; color: var(--text-dim); letter-spacing: 0.5px;
+    }
+    .rest-price {
+      font-size: 11px; color: var(--text-dim); letter-spacing: 1px;
+    }
+    .rest-desc {
+      font-size: 12px; font-weight: 200; color: var(--text-dim);
+      line-height: 1.7; max-width: 540px;
+    }
+    .rest-badge {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+    }
+    .badge-must {
+      font-size: 8px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: #0a0f0c; background: var(--green);
+      padding: 4px 10px; white-space: nowrap;
+    }
+    .badge-rating {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 300; color: var(--green);
+    }
+    .badge-rating-label {
+      font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      padding: 28px 8vw;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px;
+    }
+    footer::before {
+      content: '';
+      position: absolute; top: 0; left: 8vw; right: 8vw;
+      height: 0.5px;
+      background: linear-gradient(to right,
+        transparent 0%, var(--green-border) 20%,
+        var(--green-border) 80%, transparent 100%);
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 300; letter-spacing: 6px;
+      text-transform: uppercase; color: var(--text-dim);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-brand:hover { color: var(--text); }
+    .footer-meta {
+      font-size: 9px; letter-spacing: 3px; color: var(--text-dim);
+      text-transform: uppercase;
+    }
+    .footer-top {
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--green); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: gap 0.25s;
+    }
+    .footer-top::before { content: '↑'; font-size: 12px; transition: transform 0.25s; }
+    .footer-top:hover { gap: 12px; }
+    .footer-top:hover::before { transform: translateY(-3px); }
+
+    .rest-view-more {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 14px;
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--green); text-decoration: none;
+      border-bottom: 0.5px solid transparent;
+      transition: border-color 0.25s, gap 0.25s;
+    }
+    .rest-view-more::after { content: '→'; font-size: 12px; transition: transform 0.25s; }
+    .rest-view-more:hover { border-color: var(--green); }
+    .rest-view-more:hover::after { transform: translateX(4px); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+      .rest-view-more.soon { color: var(--text-dim); cursor: default; }
+    .rest-view-more.soon::after { content: none; }
+    .rest-view-more.soon:hover { border-color: transparent; }
+  </style>
+  <link rel="icon" type="image/png" href="../../img/tharavadu/icon.png">
+</head>
+<body>
+
+  <header class="page-header" id="top">
+    <a class="back-link" href="thiruvananthapuram.html">Thiruvananthapuram</a>
+    <span class="header-eyebrow">Curated dining — District 01</span>
+    <h1 class="page-title">Top 10 Restaurants</h1>
+    <p class="page-subtitle">Thiruvananthapuram's finest — from heritage mess halls to modern Kerala kitchens.</p>
+  </header>
+
+  <main class="restaurants-body">
+
+    <div class="restaurant-row">
+      <div class="rest-num">01</div>
+      <div class="rest-body">
+        <p class="rest-name">Villa Maya</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Fine Dining</span>
+          <span class="rest-area">Airport Road, Kowdiar</span>
+          <span class="rest-price">₹₹₹₹</span>
+        </div>
+        <p class="rest-desc">Housed inside a restored 18th-century Dutch bungalow, Villa Maya serves refined Kerala and continental cuisine amidst heritage architecture. The ambience alone is worth the visit — ceiling frescoes, antique furniture, and candlelit courtyards.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <span class="badge-must">Must Visit</span>
+        <div class="badge-rating">4.6</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">02</div>
+      <div class="rest-body">
+        <p class="rest-name">Ariya Nivaas</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Traditional Veg</span>
+          <span class="rest-area">Manaveeyam Veedhi, MG Road</span>
+          <span class="rest-price">₹</span>
+        </div>
+        <p class="rest-desc">An institution since 1954. The Sadhya served here on banana leaf remains unmatched in the city — the sambar alone has a devoted following. No frills, pure soul.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <div class="badge-rating">4.5</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">03</div>
+      <div class="rest-body">
+        <p class="rest-name">Zam Zam Restaurant</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Malabar &amp; Seafood</span>
+          <span class="rest-area">Chalai Bazaar</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">A legendary name in the old bazaar quarter. The fish biryani is cooked in dum style with freshly caught catch from Shanghumugham — fragrant, flaky, and fiercely spiced.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <div class="badge-rating">4.4</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">04</div>
+      <div class="rest-body">
+        <p class="rest-name">Malabar Café</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Breakfast &amp; Snacks</span>
+          <span class="rest-area">Palayam</span>
+          <span class="rest-price">₹</span>
+        </div>
+        <p class="rest-desc">The go-to for Thiruvananthapuram mornings. Appam with stew, puttu with kadala curry, and the crispiest parippu vada in the city — all served at a pace the city has kept for decades.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <span class="badge-must">Local Favourite</span>
+        <div class="badge-rating">4.4</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">05</div>
+      <div class="rest-body">
+        <p class="rest-name">The Mascot Hotel Restaurant</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Multi-cuisine</span>
+          <span class="rest-area">Museum Road, Vellayambalam</span>
+          <span class="rest-price">₹₹₹</span>
+        </div>
+        <p class="rest-desc">The heritage dining hall of Thiruvananthapuram's oldest government hotel. The Kerala fish curry set menu is a perennial highlight — a proper, unhurried dining experience in a colonial dining room.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <div class="badge-rating">4.3</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">06</div>
+      <div class="rest-body">
+        <p class="rest-name">Azad Restaurant</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Biryani &amp; Kebabs</span>
+          <span class="rest-area">MG Road</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">Decades of loyal regulars can't be wrong. Azad's mutton biryani is a rite of passage for every resident. The seekh kebabs, tender off the charcoal grill, disappear by 8 PM most evenings.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <div class="badge-rating">4.3</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">07</div>
+      <div class="rest-body">
+        <p class="rest-name">Kovalam Beach Restaurants</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Coastal Seafood</span>
+          <span class="rest-area">Kovalam, Lighthouse Beach</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">A cluster of open-air shacks where fishermen sell their morning catch directly to cooks. The grilled kingfish and prawn masala — eaten with sea air and a setting sun — cannot be replicated elsewhere.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <span class="badge-must">Scenic</span>
+        <div class="badge-rating">4.3</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">08</div>
+      <div class="rest-body">
+        <p class="rest-name">Kalavara Restaurant</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Kerala Home Kitchen</span>
+          <span class="rest-area">Pattom</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">A quietly beloved neighbourhood restaurant that cooks like a grandmother would. The kappa biryani and beef fry have drawn the same crowd every Sunday afternoon for over a decade.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <div class="badge-rating">4.2</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">09</div>
+      <div class="rest-body">
+        <p class="rest-name">Mango Bistro</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Contemporary Kerala</span>
+          <span class="rest-area">Vazhuthacaud</span>
+          <span class="rest-price">₹₹₹</span>
+        </div>
+        <p class="rest-desc">Modern plating, ancestral recipes. Mango Bistro bridges the city's two dining cultures — the traditional and the contemporary — with dishes like Kerala bouillabaisse and toddy-poached mussels.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <div class="badge-rating">4.2</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">10</div>
+      <div class="rest-body">
+        <p class="rest-name">Buhari Hotel</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">North &amp; South Indian</span>
+          <span class="rest-area">East Fort, Near Padmanabhaswamy Temple</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">Steps away from the city's most sacred landmark, Buhari serves hearty, unpretentious food to pilgrims and regulars alike. The chicken curry and porotta combination is a local legend in its own right.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <div class="badge-rating">4.1</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="../../index.html">Tharavadu</a>
+    <a class="footer-top" href="#top">To Top</a>
+    <span class="footer-meta">Thiruvananthapuram &mdash; District 01</span>
+  </footer>
+
+</body>
+</html>

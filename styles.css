@@ -1,0 +1,232 @@
+:root {
+  --bg-default: #0a0f0c;
+  --card-h: 270px;
+  --card-w: 190px;
+  --gap: 20px;
+  --green: #2E8B57;
+  --green-border: rgba(46,139,87,0.35);
+  --green-dim: rgba(46,139,87,0.18);
+  --green-light: #3aaa6a;
+  --text: #e8ede9;
+  --text-dim: rgba(232,237,233,0.45);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-default);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* BG LAYER */
+#bg-layer {
+  background-color: var(--bg-default);
+  background-position: center;
+  background-size: cover;
+  inset: 0;
+  position: fixed;
+  transition: background-image 0.6s ease;
+  z-index: 0;
+}
+#bg-layer::after {
+  background: linear-gradient(to bottom,
+    rgba(10,15,12,0.75) 0%,
+    rgba(10,15,12,0.5) 40%,
+    rgba(10,15,12,0.8) 100%);
+  content: '';
+  inset: 0;
+  position: absolute;
+  transition: background 0.5s;
+}
+#bg-layer.has-image {
+  filter: brightness(0.55) saturate(1.1);
+}
+
+/* HERO */
+#hero {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  inset: 0;
+  justify-content: center;
+  padding-bottom: 2vh;
+  position: fixed;
+  z-index: 1;
+}
+
+.hero-title {
+  animation: fadeUp 0.8s 0.4s forwards;
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 6vw, 80px);
+  font-weight: 300;
+  letter-spacing: 14px;
+  margin-bottom: 10px;
+  opacity: 0;
+  text-transform: uppercase;
+}
+.hero-sub {
+  animation: fadeUp 0.8s 0.6s forwards;
+  color: var(--text-dim);
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  margin-bottom: 28px;
+  opacity: 0;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* CAROUSEL */
+.carousel-viewport {
+  animation: fadeUp 0.8s 0.85s forwards;
+  cursor: grab;
+  opacity: 0;
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+}
+.carousel-viewport:active { cursor: grabbing; }
+
+.carousel-track {
+  display: flex;
+  gap: var(--gap);
+  padding: 12px 48px;
+  width: max-content;
+  will-change: transform;
+}
+
+/* CARDS — now <a> elements */
+.card {
+  -webkit-tap-highlight-color: transparent;
+  background: #0d1510;
+  border: 0.5px solid var(--green-border);
+  border-radius: 3px;
+  color: inherit;
+  display: block;
+  flex-shrink: 0;
+  height: var(--card-h);
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+  transition: transform 0.4s cubic-bezier(.23,1,.32,1),
+              border-color 0.3s, box-shadow 0.4s;
+  width: var(--card-w);
+}
+.card:hover {
+  border-color: rgba(46,139,87,0.8);
+  box-shadow: 0 28px 64px rgba(0,0,0,0.65), 0 0 0 1px var(--green-dim);
+  transform: translateY(-12px) scale(1.035);
+}
+.card img {
+  display: block;
+  filter: brightness(0.75) saturate(0.85);
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform 0.55s ease, filter 0.35s;
+  width: 100%;
+}
+.card:hover img {
+  filter: brightness(0.88) saturate(1.12);
+  transform: scale(1.07);
+}
+.card-overlay {
+  background: linear-gradient(to top, rgba(10,15,12,0.88) 0%, transparent 55%);
+  display: flex;
+  flex-direction: column;
+  inset: 0;
+  justify-content: flex-end;
+  opacity: 0;
+  padding: 20px 18px;
+  position: absolute;
+  transition: opacity 0.32s;
+}
+.card:hover .card-overlay { opacity: 1; }
+.card-num {
+  color: var(--green);
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-bottom: 4px;
+}
+.card-name {
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* HINT */
+.carousel-hint {
+  align-items: center;
+  animation: fadeUp 0.8s 1.2s forwards;
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  opacity: 0;
+}
+.hint-line {
+  background: var(--green-border);
+  height: 0.5px;
+  width: 40px;
+}
+.hint-text {
+  color: var(--text-dim);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* PROGRESS */
+.progress-wrap {
+  animation: fadeUp 0.8s 1.3s forwards;
+  background: rgba(255,255,255,0.07);
+  border-radius: 2px;
+  height: 1px;
+  margin-top: 10px;
+  opacity: 0;
+  overflow: hidden;
+  width: 160px;
+}
+.progress-fill {
+  background: var(--green);
+  border-radius: 2px;
+  height: 100%;
+  transition: width 0.08s linear;
+  width: 8%;
+}
+
+/* MONO BACK BUTTON */
+.mono-back {
+  align-items: center;
+  animation: fadeUp 0.8s 1.4s forwards;
+  border: 0.5px solid var(--green-border);
+  border-radius: 5px;
+  bottom: 28px;
+  color: var(--text-dim);
+  display: flex;
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  height: 36px;
+  justify-content: center;
+  left: 28px;
+  letter-spacing: 1px;
+  opacity: 0;
+  position: fixed;
+  text-decoration: none;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+  width: 36px;
+  z-index: 100;
+}
+.mono-back:hover {
+  background: var(--green-dim);
+  border-color: var(--green);
+  color: var(--text);
+}

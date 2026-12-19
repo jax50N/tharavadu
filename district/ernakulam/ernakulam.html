@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tharavadu — Ernakulam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green: #2E8B57;
+      --green-border: rgba(46,139,87,0.35);
+      --green-dim: rgba(46,139,87,0.12);
+      --bg: #0a0f0c;
+      --text: #e8ede9;
+      --text-dim: rgba(232,237,233,0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 0 8vw; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('../../img/tharavadu/ernakulam.jpg') center/cover no-repeat;
+      filter: brightness(0.28) saturate(0.9);
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(10,15,12,0.92) 0%, rgba(10,15,12,0.45) 55%, transparent 100%);
+    }
+    .back-link {
+      position: absolute; top: 36px; left: 8vw; z-index: 2;
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--text-dim); text-decoration: none;
+      display: flex; align-items: center; gap: 10px; transition: color 0.25s;
+    }
+    .back-link::before { content: '←'; font-size: 14px; }
+    .back-link:hover { color: var(--green); }
+    .hero-content { position: relative; z-index: 1; }
+    .district-num {
+      font-size: 10px; letter-spacing: 4px; color: var(--green);
+      text-transform: uppercase; margin-bottom: 16px;
+      opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .district-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4.5vw, 64px);
+      font-weight: 300; letter-spacing: 6px; line-height: 1;
+      text-transform: uppercase; color: var(--text);
+      opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
+    }
+    .district-tagline {
+      margin-top: 18px; font-size: 13px; font-weight: 200;
+      letter-spacing: 0.8px; color: var(--text-dim);
+      max-width: 420px; line-height: 1.6;
+      opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+    }
+    .hero-divider {
+      margin-top: 40px; width: 56px; height: 0.5px;
+      background: var(--green-border);
+      opacity: 0; animation: fadeUp 0.6s 0.65s forwards;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 200px; z-index: 2;
+      background: linear-gradient(to bottom, transparent 0%, rgba(10,15,12,0.5) 45%, rgba(10,15,12,1) 100%);
+      pointer-events: none;
+    }
+
+    /* INTRO */
+    .intro-section {
+      padding: 96px 8vw; display: grid;
+      grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: start; border-bottom: 0.5px solid var(--green-border);
+    }
+    @media (max-width: 768px) { .intro-section { grid-template-columns: 1fr; gap: 40px; } }
+    .section-label {
+      font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--green); margin-bottom: 24px; display: block;
+    }
+    .intro-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 3vw, 48px); font-weight: 300;
+      letter-spacing: 2px; line-height: 1.2; color: var(--text); margin-bottom: 32px;
+    }
+    .intro-heading em { font-style: italic; color: var(--green); }
+    .intro-stats {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      margin-top: 40px; padding-top: 40px;
+      border-top: 0.5px solid var(--green-border);
+    }
+    .stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 300; color: var(--green); line-height: 1;
+    }
+    .stat-label {
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--text-dim); margin-top: 6px;
+    }
+    .intro-body { font-size: 13px; font-weight: 200; line-height: 1.9; color: var(--text-dim); margin-bottom: 20px; }
+    .intro-pull {
+      font-family: 'Cormorant Garamond', serif; font-size: 20px;
+      font-weight: 300; font-style: italic; color: var(--text); line-height: 1.5;
+      border-left: 1px solid var(--green); padding-left: 24px; margin: 32px 0;
+    }
+    .intro-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+    .tag {
+      font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--green); border: 0.5px solid var(--green-border); padding: 6px 14px;
+    }
+
+    /* NEIGHBOURHOODS */
+    .neighbourhoods-section { padding: 96px 8vw; border-bottom: 0.5px solid var(--green-border); }
+    .neighbourhoods-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      border: 0.5px solid var(--green-border); margin-top: 40px;
+    }
+    @media (max-width: 768px) { .neighbourhoods-grid { grid-template-columns: 1fr; } }
+    .nbhd-card {
+      padding: 40px 32px; border: 0.5px solid var(--green-border);
+      position: relative; transition: background 0.3s; overflow: hidden;
+    }
+    .nbhd-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(to right, var(--green), transparent);
+      transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+    }
+    .nbhd-card:hover { background: var(--green-dim); }
+    .nbhd-card:hover::after { transform: scaleX(1); }
+    .nbhd-num { font-size: 9px; letter-spacing: 3px; color: var(--green); margin-bottom: 16px; display: block; }
+    .nbhd-name {
+      font-family: 'Cormorant Garamond', serif; font-size: 26px;
+      font-weight: 300; letter-spacing: 1px; color: var(--text); line-height: 1.2; margin-bottom: 10px;
+    }
+    .nbhd-character { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--green); opacity: 0.7; margin-bottom: 14px; }
+    .nbhd-desc { font-size: 12px; font-weight: 200; color: var(--text-dim); line-height: 1.7; }
+
+    /* DID YOU KNOW */
+    .dyk-section {
+      padding: 96px 8vw; border-bottom: 0.5px solid var(--green-border);
+      display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: center;
+    }
+    @media (max-width: 768px) { .dyk-section { grid-template-columns: 1fr; gap: 48px; } }
+    .dyk-big-num {
+      font-family: 'Cormorant Garamond', serif; font-size: 120px;
+      font-weight: 300; line-height: 1; color: var(--green); opacity: 0.15;
+      user-select: none; transition: opacity 0.4s;
+    }
+    .dyk-counter-label { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--text-dim); margin-top: 6px; }
+    .dyk-dots { display: flex; gap: 8px; margin-top: 28px; }
+    .dyk-dot {
+      height: 1px; width: 20px; background: var(--green-border);
+      cursor: pointer; transition: background 0.3s, width 0.3s; border: none;
+    }
+    .dyk-dot.active { background: var(--green); width: 36px; }
+    .dyk-facts-wrap { position: relative; min-height: 160px; }
+    .dyk-fact {
+      position: absolute; top: 0; left: 0; width: 100%;
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease; pointer-events: none;
+    }
+    .dyk-fact.active { opacity: 1; transform: translateY(0); position: relative; pointer-events: auto; }
+    .dyk-fact-text {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 2.4vw, 34px);
+      font-weight: 300; line-height: 1.45; color: var(--text); margin-bottom: 20px;
+    }
+    .dyk-fact-text em { font-style: italic; color: var(--green); }
+    .dyk-fact-source { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-dim); }
+    .dyk-nav { display: flex; gap: 10px; margin-top: 36px; }
+    .dyk-btn {
+      width: 38px; height: 38px; border: 0.5px solid var(--green-border);
+      background: none; color: var(--text-dim); font-size: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .dyk-btn:hover { border-color: var(--green); color: var(--green); }
+
+    /* FOOTER */
+    .restaurants-section { padding: 96px 8vw; display: flex; flex-direction: column; align-items: flex-start; }
+    .rest-inner {
+      width: 100%; border: 0.5px solid var(--green-border); padding: 64px;
+      display: grid; grid-template-columns: 1fr auto; gap: 48px;
+      align-items: center; background: var(--green-dim); position: relative; overflow: hidden;
+    }
+    @media (max-width: 768px) { .rest-inner { grid-template-columns: 1fr; padding: 40px 28px; } }
+    .rest-inner::before {
+      content: ''; position: absolute; top: -40px; right: -40px;
+      width: 200px; height: 200px; border: 0.5px solid var(--green-border);
+      border-radius: 50%; pointer-events: none;
+    }
+    .rest-inner::after {
+      content: ''; position: absolute; top: 20px; right: 20px;
+      width: 120px; height: 120px; border: 0.5px solid var(--green-border);
+      border-radius: 50%; pointer-events: none;
+    }
+    .rest-eyebrow { font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--green); margin-bottom: 20px; display: block; }
+    .rest-heading {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3.5vw, 52px);
+      font-weight: 300; letter-spacing: 2px; line-height: 1.1; color: var(--text); margin-bottom: 20px;
+    }
+    .rest-desc { font-size: 13px; font-weight: 200; color: var(--text-dim); line-height: 1.8; max-width: 480px; }
+    .rest-meta { display: flex; gap: 32px; margin-top: 32px; flex-wrap: wrap; }
+    .rest-meta-val { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; color: var(--green); }
+    .rest-meta-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-dim); margin-top: 4px; }
+    .rest-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; position: relative; z-index: 1; }
+    @media (max-width: 768px) { .rest-cta { align-items: flex-start; } }
+    .cta-link {
+      display: inline-flex; align-items: center; gap: 14px; text-decoration: none;
+      border: 0.5px solid var(--green); padding: 18px 32px; color: var(--text);
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      transition: background 0.3s, color 0.3s; white-space: nowrap;
+    }
+    .cta-link:hover { background: var(--green); color: #0a0f0c; }
+    .cta-link::after { content: '→'; font-size: 14px; }
+    .cta-note { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-dim); }
+
+    /* FOOTER */
+    footer {
+      position: relative; padding: 28px 8vw;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    footer::before {
+      content: ''; position: absolute; top: 0; left: 8vw; right: 8vw; height: 0.5px;
+      background: linear-gradient(to right, transparent 0%, var(--green-border) 20%, var(--green-border) 80%, transparent 100%);
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300;
+      letter-spacing: 6px; text-transform: uppercase; color: var(--text-dim);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-brand:hover { color: var(--text); }
+    .footer-meta { font-size: 9px; letter-spacing: 3px; color: var(--text-dim); text-transform: uppercase; }
+
+    /* BACK TO TOP */
+    .back-to-top {
+      display: block; margin: 48px auto 0;
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--text-dim); text-decoration: none;
+      text-align: center; transition: color 0.25s;
+    }
+    .back-to-top::before {
+      content: '↑'; display: block; font-size: 16px;
+      margin-bottom: 8px; color: var(--green-border);
+      transition: color 0.25s, transform 0.25s;
+    }
+    .back-to-top:hover { color: var(--green); }
+    .back-to-top:hover::before { color: var(--green); transform: translateY(-3px); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <link rel="icon" type="image/png" href="../../img/tharavadu/icon.png">
+</head>
+<body>
+
+  <!-- SECTION 1 : HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <a class="back-link" href="../../index.html">Tharavadu</a>
+    <div class="hero-content">
+      <p class="district-num">07 &mdash; Kerala</p>
+      <h1 class="district-title">Ernakulam</h1>
+      <p class="district-tagline">Kerala's commercial capital, where old harbours meet a rising skyline.</p>
+      <div class="hero-divider"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 : INTRO -->
+  <section class="intro-section">
+    <div class="intro-left">
+      <span class="section-label">About the District</span>
+      <h2 class="intro-heading">A district where<br/><em>trade, tide</em><br/>and tradition meet.</h2>
+      <div class="intro-stats">
+        <div class="stat"><div class="stat-val">~33</div><div class="stat-label">Lakh population</div></div>
+        <div class="stat"><div class="stat-val">3,063</div><div class="stat-label">km&sup2; area</div></div>
+        <div class="stat"><div class="stat-val">68%</div><div class="stat-label">Urban population</div></div>
+      </div>
+    </div>
+    <div class="intro-right">
+      <p class="intro-body">
+        Ernakulam &mdash; anchored by the port city of Kochi &mdash; is Kerala&rsquo;s most urbanised and commercially dominant district, widely regarded as the state&rsquo;s financial capital. A natural harbour drew Arab, Chinese, Portuguese, Dutch and British traders here for centuries, layering the district with a cosmopolitan history still visible in its forts, synagogues, churches and spice warehouses.
+      </p>
+      <blockquote class="intro-pull">
+        &ldquo;Where centuries of spice traders left their mark, and container ships now queue where Chinese fishing nets once dipped into the tide.&rdquo;
+      </blockquote>
+      <p class="intro-body">
+        The food here carries every layer of that history &mdash; Jewish-influenced fish dishes in Mattancherry, Syrian Christian seafood roasts, Konkani and Gujarati trading-community kitchens, and a modern restaurant scene shaped by Kochi&rsquo;s status as Kerala&rsquo;s most diverse city. Few districts eat with this much range.
+      </p>
+      <div class="intro-tags">
+        <span class="tag">Port City</span><span class="tag">Cosmopolitan</span><span class="tag">Seafood</span><span class="tag">Spice Trade Heritage</span><span class="tag">Financial Capital</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 : NEIGHBOURHOODS -->
+  <section class="neighbourhoods-section">
+    <span class="section-label">Neighbourhoods</span>
+    <div class="neighbourhoods-grid">
+      <div class="nbhd-card">
+        <span class="nbhd-num">01</span>
+        <p class="nbhd-name">Fort Kochi</p>
+        <p class="nbhd-character">Colonial &middot; Heritage</p>
+        <p class="nbhd-desc">A tangle of Portuguese, Dutch and British-era streets, Chinese fishing nets swaying over the harbour, and the oldest European church in India.</p>
+      </div>
+      <div class="nbhd-card">
+        <span class="nbhd-num">02</span>
+        <p class="nbhd-name">Mattancherry</p>
+        <p class="nbhd-character">Spice Trade &middot; Jewish Quarter</p>
+        <p class="nbhd-desc">Home to the Dutch Palace and Paradesi Synagogue, its warehouses still carry the scent of centuries of pepper, cardamom and ginger export.</p>
+      </div>
+      <div class="nbhd-card">
+        <span class="nbhd-num">03</span>
+        <p class="nbhd-name">Marine Drive</p>
+        <p class="nbhd-character">Modern &middot; Waterfront</p>
+        <p class="nbhd-desc">A promenade along the backwaters lined with high-rises and boat jetties, the clearest symbol of Kochi&rsquo;s rise as Kerala&rsquo;s financial capital.</p>
+      </div>
+      <div class="nbhd-card">
+        <span class="nbhd-num">04</span>
+        <p class="nbhd-name">Kakkanad</p>
+        <p class="nbhd-character">Tech &middot; New Kochi</p>
+        <p class="nbhd-desc">Infopark and a cluster of IT campuses have turned this once-quiet suburb into the engine room of Kerala&rsquo;s technology economy.</p>
+      </div>
+      <div class="nbhd-card">
+        <span class="nbhd-num">05</span>
+        <p class="nbhd-name">Muziris (Kodungallur)</p>
+        <p class="nbhd-character">Ancient &middot; Archaeological</p>
+        <p class="nbhd-desc">Once one of the ancient world&rsquo;s great spice ports, its ruins now form the Muziris Heritage Project tracing Kerala&rsquo;s earliest trade links to Rome and Arabia.</p>
+      </div>
+      <div class="nbhd-card">
+        <span class="nbhd-num">06</span>
+        <p class="nbhd-name">Thrippunithura</p>
+        <p class="nbhd-character">Royal &middot; Cultural</p>
+        <p class="nbhd-desc">Former seat of the Kochi royal family, still home to the Hill Palace and the grand Athachamayam procession that opens the Onam festival.</p>
+      </div>
+      <div class="nbhd-card">
+        <span class="nbhd-num">07</span>
+        <p class="nbhd-name">Munambam</p>
+        <p class="nbhd-character">Fishing &middot; Coastal</p>
+        <p class="nbhd-desc">One of the district&rsquo;s busiest fishing harbours, where trawlers unload the catch that stocks Kochi&rsquo;s seafood markets each morning.</p>
+      </div>
+      <div class="nbhd-card">
+        <span class="nbhd-num">08</span>
+        <p class="nbhd-name">Kothamangalam</p>
+        <p class="nbhd-character">Highland Gateway &middot; Rural</p>
+        <p class="nbhd-desc">Where the district climbs toward the Western Ghats, marking the transition from Ernakulam&rsquo;s coastal bustle to its quieter eastern hills.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 : DID YOU KNOW -->
+  <section class="dyk-section">
+    <div class="dyk-left">
+      <div class="dyk-big-num" id="dykNum">01</div>
+      <div class="dyk-counter-label">Did you know</div>
+      <div class="dyk-dots" id="dykDots"></div>
+    </div>
+    <div class="dyk-right">
+      <div class="dyk-facts-wrap" id="dykFacts"></div>
+      <div class="dyk-nav">
+        <button class="dyk-btn" id="dykPrev">&#8592;</button>
+        <button class="dyk-btn" id="dykNext">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 : RESTAURANTS CTA -->
+  <section class="restaurants-section">
+    <span class="section-label">Dining in the district</span>
+    <div class="rest-inner">
+      <div class="rest-text">
+        <span class="rest-eyebrow">Curated for you</span>
+        <h2 class="rest-heading">The top 10<br/>restaurants of<br/>Ernakulam</h2>
+        <p class="rest-desc">
+          From Fort Kochi seafood shacks and Jew Town cafes to fine dining reimagining Malabar and Konkani flavours &mdash; explore the finest dining this district has to offer, carefully selected for authenticity and craft.
+        </p>
+        <div class="rest-meta">
+          <div class="rest-meta-item"><div class="rest-meta-val">10</div><div class="rest-meta-label">Curated picks</div></div>
+          <div class="rest-meta-item"><div class="rest-meta-val">3</div><div class="rest-meta-label">Cuisine types</div></div>
+          <div class="rest-meta-item"><div class="rest-meta-val">All</div><div class="rest-meta-label">Price ranges</div></div>
+        </div>
+      </div>
+      <div class="rest-cta">
+        <a class="cta-link" href="ernakulam-restaurants.html">View Restaurants</a>
+        <span class="cta-note">Ernakulam &mdash; Top 10</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a class="footer-brand" href="../../index.html">Tharavadu</a>
+    <a class="back-to-top" id="backToTop" href="#top">Back to top</a>
+    <span class="footer-meta">Ernakulam &mdash; District 07</span>
+  </footer>
+
+  <script>
+    const facts = [
+      { text: 'Ernakulam is Kerala\'s <em>most urbanised district</em>, with roughly 68% of its population living in cities and towns.', source: 'Demographics' },
+      { text: 'Kochi is widely regarded as <em>Kerala\'s financial and commercial capital</em>, powering much of the state\'s trade and services economy.', source: 'Economy' },
+      { text: 'The district has India\'s <em>largest Christian population</em> of any single district, spanning Syrian, Catholic and Latin communities.', source: 'Culture & Religion' },
+      { text: 'Nearby Kodungallur is believed to be the site of <em>ancient Muziris</em>, one of the earliest and most important spice ports trading with Rome and Arabia.', source: 'History & Heritage' },
+      { text: 'Mattancherry\'s Paradesi Synagogue, still active today, anchors what was once <em>Kochi\'s historic Jewish quarter</em> &mdash; among the oldest in the Commonwealth.', source: 'Heritage' }
+    ];
+
+    let current = 0;
+    const factsWrap = document.getElementById('dykFacts');
+    const dotsEl    = document.getElementById('dykDots');
+    const numEl     = document.getElementById('dykNum');
+
+    facts.forEach((f, i) => {
+      const div = document.createElement('div');
+      div.className = 'dyk-fact' + (i === 0 ? ' active' : '');
+      div.innerHTML = '<p class="dyk-fact-text">' + f.text + '</p><span class="dyk-fact-source">' + f.source + '</span>';
+      factsWrap.appendChild(div);
+
+      const dot = document.createElement('button');
+      dot.className = 'dyk-dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(dot);
+    });
+
+    function goTo(idx) {
+      const allFacts = factsWrap.querySelectorAll('.dyk-fact');
+      const allDots  = dotsEl.querySelectorAll('.dyk-dot');
+      allFacts[current].classList.remove('active');
+      allDots[current].classList.remove('active');
+      current = (idx + facts.length) % facts.length;
+      allFacts[current].classList.add('active');
+      allDots[current].classList.add('active');
+      numEl.textContent = String(current + 1).padStart(2, '0');
+    }
+
+    document.getElementById('dykPrev').addEventListener('click', () => goTo(current - 1));
+    document.getElementById('dykNext').addEventListener('click', () => goTo(current + 1));
+    setInterval(() => goTo(current + 1), 9000);
+
+    document.getElementById('backToTop').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('top').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

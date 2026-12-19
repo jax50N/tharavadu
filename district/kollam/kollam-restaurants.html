@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tharavadu — Top Restaurants · Kollam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green: #2E8B57;
+      --green-border: rgba(46,139,87,0.35);
+      --green-dim: rgba(46,139,87,0.10);
+      --bg: #0a0f0c;
+      --text: #e8ede9;
+      --text-dim: rgba(232,237,233,0.45);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+    }
+    html, body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 48px 8vw 56px;
+      border-bottom: 0.5px solid var(--green-border);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: 'K';
+      position: absolute; right: 6vw; top: 50%; transform: translateY(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(120px, 18vw, 240px);
+      font-weight: 300; color: rgba(46,139,87,0.06);
+      pointer-events: none; line-height: 1;
+      letter-spacing: -10px;
+    }
+    .back-link {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--text-dim); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 40px;
+      transition: color 0.25s;
+    }
+    .back-link::before { content: '←'; font-size: 14px; }
+    .back-link:hover { color: var(--green); }
+    .header-eyebrow {
+      font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--green); margin-bottom: 16px; display: block;
+    }
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 58px);
+      font-weight: 300; letter-spacing: 4px; line-height: 1.1;
+      text-transform: uppercase; color: var(--text);
+      margin-bottom: 16px;
+    }
+    .page-subtitle {
+      font-size: 13px; font-weight: 200; color: var(--text-dim);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── RESTAURANTS LIST ── */
+    .restaurants-body {
+      padding: 0 8vw 80px;
+    }
+    .restaurant-row {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 32px;
+      align-items: start;
+      padding: 40px 0;
+      border-bottom: 0.5px solid var(--green-border);
+      transition: background 0.3s;
+      cursor: default;
+    }
+    .restaurant-row:hover {
+      background: var(--green-dim);
+      margin: 0 -8vw;
+      padding-left: 8vw; padding-right: 8vw;
+    }
+    @media (max-width: 640px) {
+      .restaurant-row {
+        grid-template-columns: 48px 1fr;
+        gap: 16px;
+      }
+      .rest-badge { display: none; }
+    }
+    .rest-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px; font-weight: 300; color: var(--green);
+      opacity: 0.5; line-height: 1; padding-top: 4px;
+    }
+    .rest-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(20px, 2.4vw, 30px);
+      font-weight: 300; letter-spacing: 1px; color: var(--text);
+      line-height: 1.2; margin-bottom: 8px;
+    }
+    .rest-meta-row {
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+      margin-bottom: 10px;
+    }
+    .rest-type {
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--green); border: 0.5px solid var(--green-border);
+      padding: 3px 10px;
+    }
+    .rest-area {
+      font-size: 11px; color: var(--text-dim); letter-spacing: 0.5px;
+    }
+    .rest-price {
+      font-size: 11px; color: var(--text-dim); letter-spacing: 1px;
+    }
+    .rest-desc {
+      font-size: 12px; font-weight: 200; color: var(--text-dim);
+      line-height: 1.7; max-width: 540px;
+    }
+    .rest-badge {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+    }
+    .badge-must {
+      font-size: 8px; letter-spacing: 2.5px; text-transform: uppercase;
+      color: #0a0f0c; background: var(--green);
+      padding: 4px 10px; white-space: nowrap;
+    }
+    .badge-rating {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 300; color: var(--green);
+    }
+    .badge-rating-label {
+      font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      padding: 28px 8vw;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    footer::before {
+      content: '';
+      position: absolute; top: 0; left: 8vw; right: 8vw;
+      height: 0.5px;
+      background: linear-gradient(to right,
+        transparent 0%, var(--green-border) 20%,
+        var(--green-border) 80%, transparent 100%);
+    }
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 300; letter-spacing: 6px;
+      text-transform: uppercase; color: var(--text-dim);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-brand:hover { color: var(--text); }
+    .footer-meta {
+      font-size: 9px; letter-spacing: 3px; color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .footer-top {
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--green); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: gap 0.25s;
+    }
+    .footer-top::before { content: '↑'; font-size: 12px; transition: transform 0.25s; }
+    .footer-top:hover { gap: 12px; }
+    .footer-top:hover::before { transform: translateY(-3px); }
+
+    .rest-view-more {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 14px;
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--green); text-decoration: none;
+      border-bottom: 0.5px solid transparent;
+      transition: border-color 0.25s, gap 0.25s;
+    }
+    .rest-view-more::after { content: '→'; font-size: 12px; transition: transform 0.25s; }
+    .rest-view-more:hover { border-color: var(--green); }
+    .rest-view-more:hover::after { transform: translateX(4px); }
+
+    /* Coming soon state (no link yet) */
+    .rest-view-more.soon { color: var(--text-dim); cursor: default; }
+    .rest-view-more.soon::after { content: none; }
+    .rest-view-more.soon:hover { border-color: transparent; }
+  </style>
+  <link rel="icon" type="image/png" href="../../img/tharavadu/icon.png">
+</head>
+<body>
+
+  <header class="page-header" id="top">
+    <a class="back-link" href="kollam.html">Kollam</a>
+    <span class="header-eyebrow">Curated dining — District 02</span>
+    <h1 class="page-title">Top 10 Restaurants</h1>
+    <p class="page-subtitle">Kollam's coolest — cinema-themed hangouts, beachside bites, and fusion spots built for the new generation.</p>
+  </header>
+
+  <main class="restaurants-body">
+
+    <div class="restaurant-row">
+      <div class="rest-num">01</div>
+      <div class="rest-body">
+        <p class="rest-name">Javees Cinema Restaurant</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Themed Café &amp; Fusion</span>
+          <span class="rest-area">Randamkutty, Kollam Bypass</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">Kollam's most Instagrammable dining room — a full Malayalam cinema-themed experience dripping in film memorabilia, moody atmospheric lighting, and a menu that actually keeps up. The Korean fried rice and Shaji Pappan Falooda are cult orders. Right off NH66 with ample parking — a perfect road-trip stop that turns into a two-hour stay.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <span class="badge-must">Most Hyped</span>
+        <div class="badge-rating">4.6</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">02</div>
+      <div class="rest-body">
+        <p class="rest-name">Keraleeyam by The Raviz</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Contemporary Kerala</span>
+          <span class="rest-area">Thevally, Ashtamudi Lakeside</span>
+          <span class="rest-price">₹₹₹</span>
+        </div>
+        <p class="rest-desc">When you want to go all out — lakeside dining with a view of Ashtamudi that makes every dish taste better. The karimeen pollichathu and cream of mushroom soup are the signature orders, and the peaceful ambience does the heavy lifting for the aesthetic. Polished service, effortlessly good content, worth every rupee of the splurge.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <span class="badge-must">Splurge Pick</span>
+        <div class="badge-rating">4.5</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">03</div>
+      <div class="rest-body">
+        <p class="rest-name">Dreamcatcher Café</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Café &amp; Light Bites</span>
+          <span class="rest-area">Near Kollam Beach</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">The café Kollam's college crowd claimed as their own. Cozy corners, cold brews, sea breeze on tap, and a menu of sandwiches, wraps, and baked goods that hit just right after a long day. Zero pretension, maximum chill. The kind of place you arrive at for one hour and leave two hours later having solved nothing and loved everything.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <span class="badge-must">Chill Spot</span>
+        <div class="badge-rating">4.4</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">04</div>
+      <div class="rest-body">
+        <p class="rest-name">All Spice Restaurant</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Multi-Cuisine &amp; Fusion</span>
+          <span class="rest-area">Chamkkada, Residency Road</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">Clean interiors, attentive staff, and a menu that actually goes places — Thai, steak, kebabs, Kerala seafood, and surprisingly good coffee all under one roof. Works equally well for a first date, a group outing, or a solo lunch with your phone propped up for the vibes. Centrally located and endlessly easy to recommend.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <div class="badge-rating">4.4</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">05</div>
+      <div class="rest-body">
+        <p class="rest-name">Ramees Restaurant</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Arabian &amp; Fusion</span>
+          <span class="rest-area">Kollam City</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">Freshly renovated and completely glow-up'd — Ramees went from beloved local canteen to a stylish multi-cuisine destination without losing its soul. The shawarma and grilled chicken have a loyal following, portions are generous, and the Schezwan noodles are genuinely addictive. Still the best deal per plate in the district.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <span class="badge-must">Glow-Up</span>
+        <div class="badge-rating">4.3</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">06</div>
+      <div class="rest-body">
+        <p class="rest-name">Vasco's Restaurant</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Coastal &amp; Beachside</span>
+          <span class="rest-area">Kollam Beach Road</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">Beachside, breezy, and properly good — Vasco's delivers fresh crab curry and prawn fry with an Arabian Sea backdrop that does most of the work. Open-air setup makes it the natural go-to for golden-hour hangs. Multi-cuisine options ensure there's always something on the menu regardless of who you bring.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <span class="badge-must">Scenic</span>
+        <div class="badge-rating">4.3</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">07</div>
+      <div class="rest-body">
+        <p class="rest-name">Sultan's Kitchen</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Mughlai &amp; Kebabs</span>
+          <span class="rest-area">Kollam Beach Road</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">Rich biryanis, smoky tandoori plates, and kebabs worth the detour. Sultan's Kitchen leans deep into the Mughlai aesthetic — moody lighting, royal accents — and the food earns it. The kind of place that makes you look like you planned a thoughtful evening without doing too much research. Impressive without being expensive.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <div class="badge-rating">4.3</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">08</div>
+      <div class="rest-body">
+        <p class="rest-name">Karimeen Grills</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Grilled Seafood</span>
+          <span class="rest-area">Chinnakada, Kollam</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">No-frills, full-flavour — a grill specialist built entirely around Kerala's most iconic fish. The karimeen pollichathu here is the benchmark, and the rotating daily catch keeps every visit feeling fresh. Casual atmosphere with serious credentials. The kind of place that earns its reputation one perfectly charred bite at a time.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <span class="badge-must">Must Try</span>
+        <div class="badge-rating">4.2</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">09</div>
+      <div class="rest-body">
+        <p class="rest-name">Theeram Restaurant</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Coastal Seafood</span>
+          <span class="rest-area">Near Kollam Beach</span>
+          <span class="rest-price">₹₹</span>
+        </div>
+        <p class="rest-desc">A proper hidden gem — small, warm, and nestled right by the coast. Theeram's fish, prawn, and crab dishes taste like a home kitchen that turned the dial to eleven. Moderate prices, honest portions, and an intimate ambience that trades flash for flavour. Once you find it, it becomes yours.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <span class="badge-must">Hidden Gem</span>
+        <div class="badge-rating">4.2</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+    <div class="restaurant-row">
+      <div class="rest-num">10</div>
+      <div class="rest-body">
+        <p class="rest-name">Mahal Food Court</p>
+        <div class="rest-meta-row">
+          <span class="rest-type">Street Food &amp; Fast Bites</span>
+          <span class="rest-area">Kollam City</span>
+          <span class="rest-price">₹</span>
+        </div>
+        <p class="rest-desc">The unofficial canteen of Kollam's youth — self-service, fast, loud, and undefeated. Shawarmas, biryanis, and parottas that hit every single time at prices that make the rest of the list look extravagant. No reservations, no dress code, no overthinking. Just grab your crew, find a spot, and eat well for under ₹200.</p>
+        <span class="rest-view-more soon">Coming Soon</span>
+      </div>
+      <div class="rest-badge">
+        <div class="badge-rating">4.1</div>
+        <div class="badge-rating-label">Rating</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <a class="footer-brand" href="../../index.html">Tharavadu</a>
+    <a class="footer-top" href="#top">To Top</a>
+    <span class="footer-meta">Kollam &mdash; District 02</span>
+  </footer>
+</body>
+</html>
