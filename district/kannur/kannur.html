@@ -265,6 +265,9 @@
       from { opacity: 0; transform: translateY(16px); }
       to   { opacity: 1; transform: translateY(0); }
     }
+      .cta-link.soon { color: var(--text-dim); border-color: var(--green-border); cursor: default; }
+    .cta-link.soon::after { content: none; }
+    .cta-link.soon:hover { background: none; color: var(--text-dim); }
   </style>
   <link rel="icon" type="image/png" href="../../img/tharavadu/icon.png">
 </head>
@@ -397,7 +400,7 @@
         </div>
       </div>
       <div class="rest-cta">
-        <a class="cta-link" href="kannur-restaurants.html">View Restaurants</a>
+        <span class="cta-link soon">Coming Soon</span>
         <span class="cta-note">Kannur &mdash; Top 10</span>
       </div>
     </div>
